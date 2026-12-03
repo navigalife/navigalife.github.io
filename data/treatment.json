@@ -21,5 +21,13 @@
       "assets/treatment/treatment-04.webp",
       "assets/treatment/treatment-05.webp"
     ]
+  },
+  {
+    "location": "Jammu & Kashmir",
+    "label": "",
+    "photos": [
+      "assets/treatment/treatment-06.webp",
+      "assets/treatment/treatment-07.webp"
+    ]
   }
 ]
