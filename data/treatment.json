@@ -29,5 +29,20 @@
       "assets/treatment/treatment-06.webp",
       "assets/treatment/treatment-07.webp"
     ]
+  },
+  {
+    "location": "Haryana",
+    "label": "",
+    "photos": [
+      "assets/treatment/treatment-08.webp",
+      "assets/treatment/treatment-09.webp"
+    ]
+  },
+  {
+    "location": "Rajasthan",
+    "label": "",
+    "photos": [
+      "assets/treatment/treatment-10.webp"
+    ]
   }
 ]
