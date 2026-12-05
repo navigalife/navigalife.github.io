@@ -242,7 +242,7 @@ const renderSolutionCard = (card, imageMap, index) => {
 // One in-therapy photograph — the recoveries' evidence frame (4:5, blurred cover
 // fill behind a contained photo) with an "In therapy" stage pill (accent dot).
 const treatmentFrame = (src, imageMap, alt) => {
-  const sizes = '(max-width: 760px) 44vw, (max-width: 1000px) 16vw, 210px';
+  const sizes = '(max-width: 760px) 38vw, 240px';
   return `
           <figure class="evidence" data-stage="during">
             <div class="evidence__image">
@@ -253,8 +253,8 @@ const treatmentFrame = (src, imageMap, alt) => {
           </figure>`;
 };
 
-// One card per patient. --n (photo count) drives the card's share of the row so
-// every photograph in the row renders at the same width (see styles.css).
+// One card per patient, one carousel slide. --n (photo count) sizes the card so
+// every photograph in the rail renders at the same width (see styles.css).
 const renderTreatmentGroup = (patient, imageMap, index) => {
   const count = patient.photos.length;
   // A blank label falls back to the numbered "Patient NN" (identity withheld).
@@ -262,7 +262,7 @@ const renderTreatmentGroup = (patient, imageMap, index) => {
   const label = named ? patient.label : `Patient ${String(index + 1).padStart(2, '0')}`;
   const name = named ? patient.label : `Patient ${index + 1}`;
   return `
-      <article class="treatment-group${count === 1 ? ' treatment-group--single' : ''}" data-reveal style="--n:${count};--reveal-order:${index}" aria-label="${escapeHtml(name)}, ${escapeHtml(patient.location)}">
+      <article class="treatment-group${count === 1 ? ' treatment-group--single' : ''}" style="--n:${count}" aria-label="${escapeHtml(name)}, ${escapeHtml(patient.location)}">
         <div class="treatment-group__photos">${patient.photos
           .map((src, photoIndex) =>
             treatmentFrame(
@@ -759,8 +759,14 @@ const renderPage = ({
     ? `<section class="section treatment" id="treatment">
       <div class="container">
         ${sectionHeading(content.treatment)}
-        <div class="treatment-row">
-          ${treatmentPatients.map((patient, index) => renderTreatmentGroup(patient, imageMap, index)).join('')}
+        <div class="treatment-carousel" data-carousel data-reveal role="group" aria-roledescription="carousel" aria-label="Patients in therapy">
+          <div class="treatment-carousel__viewport">
+            <div class="treatment-row" data-carousel-track>
+              ${treatmentPatients.map((patient, index) => renderTreatmentGroup(patient, imageMap, index)).join('')}
+            </div>
+            <button type="button" class="voice-carousel__arrow treatment-carousel__arrow voice-carousel__arrow--prev" data-carousel-prev aria-label="Previous patient">${icon('arrow')}</button>
+            <button type="button" class="voice-carousel__arrow treatment-carousel__arrow voice-carousel__arrow--next" data-carousel-next aria-label="Next patient">${icon('arrow')}</button>
+          </div>
         </div>
       </div>
     </section>`

@@ -678,30 +678,32 @@ html:not(.js) .solution-carousel__arrow,html:not(.js) .solution-carousel__meta,h
   .solution-card__cta{grid-column:2;grid-row:3;justify-self:start;margin:6px 0 4px}
 }
 
-/* Patients undergoing treatment (#treatment) — one card per patient, every photo
-   at the recoveries' pair-story scale (~200px on desktop). Cards share the row by
-   photo count: flex-basis is a card's fixed part (padding + inner gaps) and
-   flex-grow its photo count, so the leftover width is split per photograph and a
-   2-1-2 split renders five equal frames that fill the container edge to edge. */
-.treatment-row{--tg-pad:clamp(12px,1.6vw,22px);--tg-gap:10px;display:flex;gap:clamp(18px,3.6vw,44px);align-items:stretch}
-.treatment-group{flex:var(--n) 1 calc(2 * var(--tg-pad) + (var(--n) - 1) * var(--tg-gap));display:flex;flex-direction:column;min-width:0;padding:var(--tg-pad);border-radius:22px;background:color-mix(in srgb,var(--surface) 66%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 68%,transparent)}
+/* Patients undergoing treatment (#treatment) — a one-row carousel of patient
+   cards, the voices carousel's pattern: swipe on touch, arrows on desktop (the
+   shared .voice-carousel__arrow buttons), the rail clipped at the container edge
+   so the next card peeking in is the "more" cue. Every photo renders at one width
+   (--ph), so a card is sized by its photo count and a mixed 2-1-2 run never
+   leaves an empty half-card or squeezes the frames as patients are added. */
+.treatment-carousel{position:relative}
+.treatment-carousel__viewport{position:relative}
+.treatment-row{--tg-pad:16px;--tg-gap:10px;--ph:clamp(200px,17vw,236px);display:flex;align-items:stretch;gap:clamp(14px,1.6vw,18px);padding:4px 2px 8px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.treatment-row::-webkit-scrollbar{display:none}
+.treatment-group{flex:none;display:flex;flex-direction:column;width:calc(var(--n) * var(--ph) + (var(--n) - 1) * var(--tg-gap) + 2 * var(--tg-pad));padding:var(--tg-pad);border-radius:22px;background:color-mix(in srgb,var(--surface) 66%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 68%,transparent);scroll-snap-align:center;scroll-snap-stop:always}
 .treatment-group__photos{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--tg-gap)}
+.treatment-group .evidence__image{border-radius:14px;box-shadow:0 14px 32px -20px color-mix(in srgb,#0b1f2a 34%,transparent)}
 .treatment-group__caption{display:flex;flex-direction:column;gap:3px;padding:16px 6px 2px}
 .treatment-group__label{color:var(--accent);font-size:.75rem;font-weight:600;letter-spacing:.12em;line-height:1.5;text-transform:uppercase}
 .treatment-group__place{display:flex;align-items:flex-start;gap:6px;margin:0;font-size:1.0625rem;font-weight:600;line-height:1.35;letter-spacing:-.01em}
 .treatment-group__place .icon{width:17px;height:17px;margin-top:2px;color:var(--primary)}
-@media (max-width:1000px){
-  .treatment-group .evidence__stage{left:8px;bottom:8px;padding:3px 10px;font-size:.625rem}
-}
-/* Phones: one swipeable row (the solution carousels' touch pattern). Every photo
-   keeps the same width (--ph), so a card is sized by its photo count and the
-   2-1-2 split never leaves an empty half-card; the row bleeds to the screen edge
-   and the next card peeks in as the swipe cue. */
+/* Desktop: start alignment gives the arrows clean, evenly spaced snap stops (the
+   voices carousel's reasoning). */
+@media (min-width:1001px){.treatment-carousel__arrow{display:grid}.treatment-group{scroll-snap-align:start}}
+/* Phones: the rail bleeds to the screen edge, centre-snapped, smaller frames. */
 @media (max-width:760px){
-  .treatment-row{--tg-pad:10px;--tg-gap:8px;--ph:min(38vw,170px);gap:12px;margin-inline:calc(50% - 50vw);padding:4px calc(50vw - 50%) 28px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .treatment-row::-webkit-scrollbar{display:none}
-  .treatment-group{flex:0 0 auto;width:calc(var(--n) * var(--ph) + (var(--n) - 1) * var(--tg-gap) + 2 * var(--tg-pad));border-radius:18px;scroll-snap-align:center}
+  .treatment-row{--tg-pad:10px;--tg-gap:8px;--ph:min(38vw,170px);gap:12px;margin-inline:calc(50% - 50vw);padding:4px calc(50vw - 50%) 28px;scroll-snap-type:x mandatory}
+  .treatment-group{border-radius:18px}
   .treatment-group .evidence__image{border-radius:12px}
+  .treatment-group .evidence__stage{left:8px;bottom:8px;padding:3px 10px;font-size:.625rem}
   .treatment-group__caption{padding:12px 4px 2px}
   .treatment-group__label{font-size:.6875rem}
   .treatment-group__place{font-size:.9375rem}
