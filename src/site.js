@@ -320,6 +320,10 @@
     const next = carousel.querySelector('[data-carousel-next]');
     const indexEl = carousel.querySelector('[data-carousel-index]');
     const progress = carousel.querySelector('[data-carousel-progress]');
+    // Multi-card rails (#treatment): a thumb sized to the visible share of the
+    // rail, and the range of whole cards in view ("1–3 / 6").
+    const thumb = carousel.querySelector('[data-carousel-thumb]');
+    const rangeEl = carousel.querySelector('[data-carousel-range]');
     const base = () => slides[0].offsetLeft; // slides share an offset parent; cancels it out
     let index = 0;
 
@@ -359,6 +363,23 @@
     const render = () => {
       if (indexEl) indexEl.textContent = String(index + 1);
       if (progress) progress.style.transform = `scaleX(${(index + 1) / slides.length})`;
+      if (thumb) {
+        const share = track.clientWidth / track.scrollWidth;
+        thumb.style.setProperty('--thumb-w', `${share * 100}%`);
+        thumb.style.setProperty('--thumb-x', `${(track.scrollLeft / track.clientWidth) * 100}%`);
+      }
+      if (rangeEl) {
+        const box = track.getBoundingClientRect();
+        const seen = slides
+          .map((s, i) => [s.getBoundingClientRect(), i + 1])
+          .filter(([r]) => r.left >= box.left - 2 && r.right <= box.right + 2)
+          .map(([, n]) => n);
+        if (seen.length) {
+          const a = seen[0];
+          const z = seen[seen.length - 1];
+          rangeEl.textContent = `${a === z ? a : `${a}–${z}`} / ${slides.length}`;
+        }
+      }
       // Disable arrows by real scroll position vs. the snap extremes: the voices
       // rail's leading/trailing card can never sit dead-centre, so an index test
       // would wrongly keep an arrow live (or dead).
@@ -439,6 +460,9 @@
 
     prev?.addEventListener('click', () => nudge(-1));
     next?.addEventListener('click', () => nudge(1));
+    // A resize can change how many cards fit (the #treatment rail's --k), so
+    // refresh the thumb, range and arrows when the rail's width changes.
+    if (thumb || rangeEl) new ResizeObserver(() => requestAnimationFrame(render)).observe(track);
     render();
   });
 

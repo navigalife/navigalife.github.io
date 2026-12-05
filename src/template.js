@@ -242,7 +242,7 @@ const renderSolutionCard = (card, imageMap, index) => {
 // One in-therapy photograph — the recoveries' evidence frame (4:5, blurred cover
 // fill behind a contained photo) with an "In therapy" stage pill (accent dot).
 const treatmentFrame = (src, imageMap, alt) => {
-  const sizes = '(max-width: 760px) 38vw, 240px';
+  const sizes = '(max-width: 760px) 45vw, 290px';
   return `
           <figure class="evidence" data-stage="during">
             <div class="evidence__image">
@@ -766,6 +766,10 @@ const renderPage = ({
             </div>
             <button type="button" class="voice-carousel__arrow treatment-carousel__arrow voice-carousel__arrow--prev" data-carousel-prev aria-label="Previous patient">${icon('arrow')}</button>
             <button type="button" class="voice-carousel__arrow treatment-carousel__arrow voice-carousel__arrow--next" data-carousel-next aria-label="Next patient">${icon('arrow')}</button>
+          </div>
+          <div class="treatment-carousel__meta">
+            <span class="treatment-carousel__bar" aria-hidden="true"><span data-carousel-thumb></span></span>
+            <span class="treatment-carousel__count" data-carousel-range>1 / ${treatmentPatients.length}</span>
           </div>
         </div>
       </div>
