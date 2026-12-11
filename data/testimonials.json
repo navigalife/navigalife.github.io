@@ -254,5 +254,26 @@
         "stage": "After therapy"
       }
     ]
+  },
+  {
+    "id": "story-013",
+    "featured": false,
+    "name": "",
+    "age": "72 F",
+    "location": "Mumbai India",
+    "condition": "Venous stasis & swelling",
+    "duration": "Notable recovery in just 14 days",
+    "remark": "Under our guidance patient followed the treatment protocol sincerely & achieved visible recovery in just 14 days.  Therapy shall continue till such time objective is achieved.",
+    "quote": "",
+    "images": [
+      {
+        "src": "assets/testimonials/story-013-before.webp",
+        "stage": "Before therapy"
+      },
+      {
+        "src": "assets/testimonials/story-013-after.webp",
+        "stage": "After therapy"
+      }
+    ]
   }
 ]
